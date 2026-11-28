@@ -26,12 +26,14 @@ def test_gap_is_taught_retested_and_original_target_is_restored():
     # The learner knows bracket expansion.
     answer_all_diagnostics(thread, ["3x + 6", "2x + 10"])
     assert thread["concept_states"]["expanding_brackets"] == "mastered"
+    assert thread["last_feedback"] == "Correct."
     assert thread["current_concept_id"] == "factorisation"
 
     # The learner cannot yet factorise.
     answer_all_diagnostics(thread, ["x² + 5x + 6", "x² + 7x + 12"])
     assert thread["concept_states"]["factorisation"] == "not_learned"
     assert thread["phase"] == "teach"
+    assert thread["last_feedback"] == "Not quite. Continue with the next step; we will use your answers to guide the lesson."
     assert thread["next_action"]["kind"] == "explanation"
 
     # Explanation, focused practice, then two successful retest answers.
