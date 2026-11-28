@@ -139,3 +139,35 @@ def test_practice_and_retest_failures_keep_the_gap_open_for_remediation():
     assert thread["concept_states"]["factorisation"] == "partial"
     assert thread["intervention_count"]["factorisation"] == 1
     assert thread["last_feedback"] == "This concept needs another explanation and practice round."
+
+
+def test_answer_submission_is_rejected_during_explanation_phase():
+    thread = start_thread(TOPICS, "quadratic_factorisation")
+    submit_answer(thread, TOPICS, "incorrect")
+    submit_answer(thread, TOPICS, "incorrect")
+    assert thread["phase"] == "teach"
+
+    before_history = list(thread["history"])
+    import pytest
+    with pytest.raises(ValueError, match="Cannot submit an answer"):
+        submit_answer(thread, TOPICS, "any answer")
+
+    assert thread["phase"] == "teach"
+    assert thread["history"] == before_history
+
+
+def test_completed_thread_rejects_additional_answers():
+    thread = start_thread(TOPICS, "quadratic_factorisation")
+
+    answer_all_diagnostics(thread, ["3x + 6", "2x + 10"])
+    answer_all_diagnostics(thread, ["x² + 5x + 6", "x² + 7x + 12"])
+    continue_after_explanation(thread, TOPICS)
+    submit_answer(thread, TOPICS, "(x + 2)(x + 4)")
+    submit_answer(thread, TOPICS, "(x + 3)(x + 5)")
+    submit_answer(thread, TOPICS, "(x + 4)(x + 5)")
+    answer_all_diagnostics(thread, ["-2 and -3", "4 and -1"])
+    submit_answer(thread, TOPICS, "x = -2 and x = -3")
+
+    import pytest
+    with pytest.raises(ValueError, match="already completed"):
+        submit_answer(thread, TOPICS, "another answer")
