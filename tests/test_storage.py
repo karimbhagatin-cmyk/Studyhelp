@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 from app.domain.engine import resume_thread, start_thread, submit_answer
@@ -48,3 +50,28 @@ def test_repository_rejects_thread_without_id(tmp_path):
     repository = SQLiteThreadRepository(tmp_path / "studyhelp.sqlite3")
     with pytest.raises(ValueError):
         repository.save({"phase": "diagnose"})
+
+
+
+def test_repository_closes_each_database_connection(tmp_path, monkeypatch):
+    repository = SQLiteThreadRepository(tmp_path / "connections.sqlite3")
+    opened = []
+    original_connect = repository._connect
+
+    def tracked_connect():
+        connection = original_connect()
+        opened.append(connection)
+        return connection
+
+    monkeypatch.setattr(repository, "_connect", tracked_connect)
+    thread = start_thread(
+        load_topic_map(), "quadratic_factorisation", thread_id="connection-check"
+    )
+    repository.save(thread)
+    repository.get("connection-check")
+    repository.list_threads()
+
+    assert len(opened) == 3
+    for connection in opened:
+        with pytest.raises(sqlite3.ProgrammingError):
+            connection.execute("SELECT 1")
