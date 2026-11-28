@@ -253,6 +253,17 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
     else:
         raise ValueError(f"Cannot submit an answer during phase '{phase}'.")
 
+    if correct:
+        thread["last_feedback"] = "Correct."
+    elif phase == "practice":
+        thread["last_feedback"] = "Not quite yet. Review the explanation and try again."
+    elif phase == "target_challenge":
+        thread["last_feedback"] = "Not quite yet. Your prerequisite progress is saved; you can return to this challenge."
+    elif thread["phase"] == "teach":
+        thread["last_feedback"] = "This concept needs another explanation and practice round."
+    else:
+        thread["last_feedback"] = "Not quite. Continue with the next step; we will use your answers to guide the lesson."
+
     thread["next_action"] = _action(thread, topic_map)
     return thread
 
