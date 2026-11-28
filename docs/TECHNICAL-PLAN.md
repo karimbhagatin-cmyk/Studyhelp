@@ -28,6 +28,12 @@ Authentication, multi-user accounts, AI-generated curriculum, LLM integration, p
 
 These are intentionally deferred. They are not prerequisites for proving the learning model.
 
+### Planned product modules after the first milestone
+
+The product architecture will also provide for a **Student Contribution Studio and Knowledge Repository**. Its requirements are recorded in [STUDENT-CONTRIBUTIONS.md](STUDENT-CONTRIBUTIONS.md). This includes student-authored notes and explanations, presentation assistance with student approval, moderated publication, searchable topic organisation, correction history and carefully controlled academic peer exchange.
+
+These are planned modules, not additions to the first milestone. They must not delay verification of the adaptive learning loop. Keep contribution storage, moderation and any later communication service separate from the learning-domain engine. The engine may consume reviewed repository resources as supplementary explanations, but repository popularity must never determine mastery.
+
 ## 3. Initial technical shape
 
 Use a small Python application with clear separation between the learning domain and its delivery mechanisms.
