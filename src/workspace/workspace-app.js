@@ -69,7 +69,7 @@ function renderInspector() {
     let control;
     if(rule.type==="boolean") control=`<label class="check-field"><input type="checkbox" data-prop="${esc(name)}" ${value?"checked":""}><span>${esc(name)}</span></label>`;
     else if(rule.enum) control=`<div class="field"><label>${esc(name)}</label><select data-prop="${esc(name)}">${rule.enum.map(v=>`<option value="${esc(v)}" ${v===value?"selected":""}>${esc(v)}</option>`).join("")}</select></div>`;
-    else control=`<div class="field"><label>${esc(name)}</label><input data-prop="${esc(name)}" type="${rule.type==="number"||rule.type==="integer"?"number":"text"}" value="${esc(value??"")}" ${rule.min!==undefined?`min="${rule.min}"`:""} ${rule.max!==undefined?`max="${rule.max}"`:""}></div>`;
+    else control=`<div class="field"><label>${esc(name)}${rule.type==="array"||rule.type==="object"?" (JSON)":""}</label><input data-prop="${esc(name)}" type="${rule.type==="number"||rule.type==="integer"?"number":"text"}" value="${esc(rule.type==="array"||rule.type==="object"?JSON.stringify(value??(rule.type==="array"?[]:{})):value??"")}" ${rule.type==="array"||rule.type==="object"?"placeholder=\'Enter valid JSON\'":""} ${rule.min!==undefined?`min="${rule.min}"`:""} ${rule.max!==undefined?`max="${rule.max}"`:""}></div>`;
     return control;
   }).join("");
   $("#inspector-content").innerHTML=`<div class="inspector-title">${esc(win.title)}</div><div class="field"><label>Window title</label><input id="edit-title" value="${esc(win.title)}"></div>${fields}<div class="inspector-note">These settings belong to this window instance only. Other windows of the same component keep their own values.</div>`;
@@ -106,7 +106,9 @@ $("#inspector-content").addEventListener("change",e=>{
   if(e.target.id==="edit-title"){if(selectedId)engine.rename(selectedId,e.target.value);render();return;}
   if(!e.target.matches("[data-prop]"))return;
   const win=engine.windows.find(w=>w.id===selectedId);const rule=registry().get(win.type).properties[e.target.dataset.prop];
-  updateProperty(e.target.dataset.prop,rule.type==="boolean"?e.target.checked:e.target.value,rule.type);render();
+  let value=rule.type==="boolean"?e.target.checked:e.target.value;
+  if(rule.type==="array"||rule.type==="object"){try{value=JSON.parse(value);}catch{notify("Enter valid JSON for "+e.target.dataset.prop);return;}}
+  updateProperty(e.target.dataset.prop,value,rule.type);render();
 });
 $("#inspector-content").addEventListener("keydown",e=>{if(e.target.id==="edit-title"&&e.key==="Enter"){e.target.blur();}});
 layer.addEventListener("pointerdown",e=>{
