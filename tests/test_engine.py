@@ -112,3 +112,30 @@ def test_wrong_target_answer_keeps_original_challenge_open_for_retry():
     submit_answer(thread, TOPICS, "x = -2 and x = -3")
     assert thread["completed"] is True
     assert thread["target_state"] == "mastered"
+
+
+def test_practice_and_retest_failures_keep_the_gap_open_for_remediation():
+    thread = start_thread(TOPICS, "quadratic_factorisation")
+
+    # Master the first prerequisite and expose the factorisation gap.
+    answer_all_diagnostics(thread, ["3x + 6", "2x + 10"])
+    answer_all_diagnostics(thread, ["x² + 5x + 6", "x² + 7x + 12"])
+    assert thread["phase"] == "teach"
+    continue_after_explanation(thread, TOPICS)
+
+    # An incorrect practice response does not advance the learner.
+    submit_answer(thread, TOPICS, "x² + 6x + 8")
+    assert thread["phase"] == "practice"
+    assert thread["next_action"]["kind"] == "practice_question"
+
+    # A correct practice response opens the retest.
+    submit_answer(thread, TOPICS, "(x + 2)(x + 4)")
+    assert thread["phase"] == "retest"
+
+    # One incorrect retest answer prevents mastery and triggers another teach cycle.
+    submit_answer(thread, TOPICS, "(x + 3)(x + 5)")
+    submit_answer(thread, TOPICS, "x² + 9x + 21")
+    assert thread["phase"] == "teach"
+    assert thread["concept_states"]["factorisation"] == "partial"
+    assert thread["intervention_count"]["factorisation"] == 1
+    assert thread["last_feedback"] == "This concept needs another explanation and practice round."
