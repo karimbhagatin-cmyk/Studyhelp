@@ -258,7 +258,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
     elif phase == "practice":
         thread["last_feedback"] = "Not quite yet. Review the explanation and try again."
     elif phase == "target_challenge":
-        thread["last_feedback"] = "Not quite yet. Your prerequisite progress is saved; you can return to this challenge."
+        thread["last_feedback"] = "Not quite yet. Your prerequisite progress is saved; try the original challenge again."
     elif thread["phase"] == "teach":
         thread["last_feedback"] = "This concept needs another explanation and practice round."
     else:
