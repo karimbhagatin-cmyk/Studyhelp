@@ -34,8 +34,10 @@
     <label for="apiBase">Learning service address</label>
     <input id="apiBase" type="url" placeholder="Your API address, e.g. https://your-service.example">
     <p class="muted">For local testing, use http://127.0.0.1:8000. The published student page needs a deployed API address.</p>
-    <label for="target">Study target</label>
-    <input id="target" value="quadratic_factorisation" aria-label="Study target">
+    <label for="target">What would you like to study?</label>
+    <select id="target" aria-label="Study target">
+      <option value="quadratic_factorisation">Solving quadratic equations by factorisation (Classes 9–10)</option>
+    </select>
     <div class="actions">
       <button id="seeded">Study this topic</button>
       <button class="secondary" id="random">Choose for me</button>
