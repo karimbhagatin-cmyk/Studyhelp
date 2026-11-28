@@ -44,7 +44,9 @@ uvicorn app.main:app --reload
 
 The API is available at `http://127.0.0.1:8000`; interactive API documentation is at `http://127.0.0.1:8000/docs`. By default, the SQLite database is created at `data/studyhelp.sqlite3`. Set `STUDYHELP_DATABASE` to use another path.
 
-See [API notes](docs/API.md) for the initial endpoints and request examples. A student-facing browser interface and GitHub Pages deployment are the next layer; Pages will host the static interface, while the Python API and database must run on a separate application host.
+See [API notes](docs/API.md) for the initial endpoints and request examples. The student-facing browser interface is published through [GitHub Pages](https://karimbhagatin-cmyk.github.io/Studyhelp/). Pages hosts the static interface; the Python API and SQLite database still require a separate application host. Backend deployment is intentionally on hold until the replacement VPS is ready.
+
+The planned [Student Contribution Studio and Knowledge Repository](docs/STUDENT-CONTRIBUTIONS.md) will let students create and share reviewed learning resources with presentation assistance, while preserving student authorship and keeping peer exchange purpose-driven.
 
 ## Repository
 
