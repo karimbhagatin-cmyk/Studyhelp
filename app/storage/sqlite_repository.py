@@ -52,7 +52,7 @@ class SQLiteThreadRepository:
         if not thread_id:
             raise ValueError("A study thread must have a thread_id before saving.")
         payload = json.dumps(thread, ensure_ascii=False, separators=(",", ":"))
-        with self._connect() as connection:
+        with self._connection() as connection:
             connection.execute(
                 """INSERT INTO study_threads (thread_id, thread_json)
                    VALUES (?, ?)
@@ -63,7 +63,7 @@ class SQLiteThreadRepository:
             )
 
     def get(self, thread_id: str) -> dict[str, Any] | None:
-        with self._connect() as connection:
+        with self._connection() as connection:
             row = connection.execute(
                 "SELECT thread_json FROM study_threads WHERE thread_id = ?",
                 (thread_id,),
@@ -73,7 +73,7 @@ class SQLiteThreadRepository:
     def list_threads(self, limit: int = 50) -> list[dict[str, Any]]:
         if limit < 1:
             raise ValueError("limit must be at least 1.")
-        with self._connect() as connection:
+        with self._connection() as connection:
             rows = connection.execute(
                 """SELECT thread_json FROM study_threads
                    ORDER BY updated_at DESC, created_at DESC LIMIT ?""",
