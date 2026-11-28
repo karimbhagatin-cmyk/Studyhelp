@@ -58,6 +58,8 @@ def test_gap_is_taught_retested_and_original_target_is_restored():
     submit_answer(thread, TOPICS, "x = -2 and x = -3")
     assert thread["completed"] is True
     assert thread["phase"] == "completed"
+    assert thread["target_state"] == "mastered"
+    assert "quadratic_factorisation" not in thread["concept_states"]
 
 
 def test_resume_preserves_current_step_and_history():
@@ -82,3 +84,31 @@ def test_random_entry_selects_a_target_and_uses_same_learning_engine():
     assert thread["entry_mode"] == "random"
     assert thread["original_target_id"] == "quadratic_factorisation"
     assert thread["next_action"]["kind"] == "diagnostic_question"
+
+
+
+def test_wrong_target_answer_keeps_original_challenge_open_for_retry():
+    thread = start_thread(TOPICS, "quadratic_factorisation")
+
+    # Move through the prerequisite chain using the successful path.
+    answer_all_diagnostics(thread, ["3x + 6", "2x + 10"])
+    answer_all_diagnostics(thread, ["x² + 5x + 6", "x² + 7x + 12"])
+    continue_after_explanation(thread, TOPICS)
+    submit_answer(thread, TOPICS, "(x + 2)(x + 4)")
+    submit_answer(thread, TOPICS, "(x + 3)(x + 5)")
+    submit_answer(thread, TOPICS, "(x + 4)(x + 5)")
+    answer_all_diagnostics(thread, ["-2 and -3", "4 and -1"])
+
+    assert thread["phase"] == "target_challenge"
+    submit_answer(thread, TOPICS, "x = 2 and x = 3")
+
+    assert thread["completed"] is False
+    assert thread["phase"] == "target_challenge"
+    assert thread["target_state"] == "partial"
+    assert thread["next_action"]["kind"] == "target_challenge"
+    assert thread["last_feedback"] == "Not quite yet. Your prerequisite progress is saved; try the original challenge again."
+    assert "quadratic_factorisation" not in thread["concept_states"]
+
+    submit_answer(thread, TOPICS, "x = -2 and x = -3")
+    assert thread["completed"] is True
+    assert thread["target_state"] == "mastered"
