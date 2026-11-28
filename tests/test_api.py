@@ -34,3 +34,47 @@ def test_random_mode_uses_the_same_thread_api(tmp_path):
     assert response.status_code == 201
     assert response.json()["entry_mode"] == "random"
     assert response.json()["phase"] == "diagnose"
+
+
+def test_target_challenge_can_be_retried_and_completion_is_persisted(tmp_path):
+    database = tmp_path / "target-retry.sqlite3"
+    client = TestClient(create_app(database))
+    created = client.post("/api/threads", json={
+        "entry_mode": "seeded",
+        "target_id": "quadratic_factorisation",
+    })
+    thread_id = created.json()["thread_id"]
+
+    # Complete the configured prerequisite sequence through the API.
+    for answer in ["3x + 6", "2x + 10", "x² + 5x + 6", "x² + 7x + 12"]:
+        response = client.post(f"/api/threads/{thread_id}/answers", json={"response": answer})
+    assert response.status_code == 200
+    taught = client.post(f"/api/threads/{thread_id}/continue")
+    assert taught.status_code == 200
+
+    for answer in ["(x + 2)(x + 4)", "(x + 3)(x + 5)", "(x + 4)(x + 5)", "-2 and -3", "4 and -1"]:
+        response = client.post(f"/api/threads/{thread_id}/answers", json={"response": answer})
+        assert response.status_code == 200
+
+    wrong = client.post(
+        f"/api/threads/{thread_id}/answers",
+        json={"response": "x = 2 and x = 3"},
+    )
+    assert wrong.status_code == 200
+    assert wrong.json()["completed"] is False
+    assert wrong.json()["phase"] == "target_challenge"
+    assert wrong.json()["target_state"] == "partial"
+
+    correct = client.post(
+        f"/api/threads/{thread_id}/answers",
+        json={"response": "x = -2 and x = -3"},
+    )
+    assert correct.status_code == 200
+    assert correct.json()["completed"] is True
+    assert correct.json()["target_state"] == "mastered"
+
+    restarted = TestClient(create_app(database))
+    resumed = restarted.get(f"/api/threads/{thread_id}")
+    assert resumed.status_code == 200
+    assert resumed.json()["completed"] is True
+    assert resumed.json()["target_state"] == "mastered"
