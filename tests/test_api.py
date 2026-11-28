@@ -106,3 +106,26 @@ def test_api_preserves_remediation_state_and_explanation_history_after_restart(t
     assert state["explanations_seen"] == ["factorisation"]
     assert state["history"][-1]["phase"] == "teach"
     assert state["next_action"]["kind"] == "practice_question"
+
+
+def test_api_rejects_unknown_threads_and_empty_answers(tmp_path):
+    client = TestClient(create_app(tmp_path / "validation.sqlite3"))
+
+    missing = client.get("/api/threads/does-not-exist")
+    assert missing.status_code == 404
+
+    missing_answer = client.post(
+        "/api/threads/does-not-exist/answers", json={"response": "answer"}
+    )
+    assert missing_answer.status_code == 404
+
+    created = client.post("/api/threads", json={
+        "entry_mode": "seeded",
+        "target_id": "quadratic_factorisation",
+    })
+    thread_id = created.json()["thread_id"]
+
+    empty = client.post(
+        f"/api/threads/{thread_id}/answers", json={"response": ""}
+    )
+    assert empty.status_code == 422
