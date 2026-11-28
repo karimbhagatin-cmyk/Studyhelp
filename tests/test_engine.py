@@ -4,6 +4,7 @@ from pathlib import Path
 from app.domain.engine import (
     continue_after_explanation,
     resume_thread,
+    start_random_thread,
     start_thread,
     submit_answer,
 )
@@ -66,7 +67,13 @@ def test_resume_preserves_current_step_and_history():
     assert len(restored["history"]) == 1
 
 
-def test_random_entry_uses_same_learning_engine():
-    thread = start_thread(TOPICS, "quadratic_factorisation", entry_mode="random")
+def test_random_entry_selects_a_target_and_uses_same_learning_engine():
+    class FirstChoice:
+        @staticmethod
+        def choice(options):
+            return options[0]
+
+    thread = start_random_thread(TOPICS, rng=FirstChoice())
     assert thread["entry_mode"] == "random"
+    assert thread["original_target_id"] == "quadratic_factorisation"
     assert thread["next_action"]["kind"] == "diagnostic_question"
