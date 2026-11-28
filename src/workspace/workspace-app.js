@@ -141,14 +141,14 @@ $("#dock-items").addEventListener("click",e=>{const b=e.target.closest("[data-re
 $("#tile-all").addEventListener("click",()=>{engine.tile();render();});
 $("#cascade-all").addEventListener("click",()=>{engine.cascade();render();});
 $("#clear-workspace").addEventListener("click",()=>{engine.windows.slice().forEach(w=>engine.close(w.id));selectedId=null;render();});
-$("#save-layout").addEventListener("click",()=>{savedLayouts.set(appId,engine.saveLayout());notify("Layout saved in this browser session.");});
-$("#restore-layout").addEventListener("click",()=>{const layout=savedLayouts.get(appId);if(!layout){notify("No saved layout in this browser session.");return;}engine.loadLayout(layout);selectedId=engine.activeWindowId;render();notify("Layout restored.");});
+$("#save-layout").addEventListener("click",()=>{try { localStorage.setItem("workspace-layout-"+appId,JSON.stringify(engine.saveLayout())); notify("Layout saved in this browser."); } catch { notify("Could not save the layout in this browser."); }});
+$("#restore-layout").addEventListener("click",()=>{try { const raw=localStorage.getItem("workspace-layout-"+appId);if(!raw){notify("No saved layout found for this app.");return;}engine.loadLayout(JSON.parse(raw));selectedId=engine.activeWindowId;render();notify("Layout restored."); } catch(error) { notify("Saved layout could not be restored: "+error.message); }});
 document.querySelectorAll("[data-app]").forEach(button=>button.addEventListener("click",()=>{
   if(button.dataset.app===appId)return;
   appId=button.dataset.app;category="all";search="";$("#component-search").value="";
   document.querySelectorAll("[data-app]").forEach(b=>b.classList.toggle("active",b.dataset.app===appId));
-  engine=new WorkspaceEngine({appId,viewport:{width:desktop.clientWidth,height:desktop.clientHeight}});
-  selectedId=null;renderLibrary();render();
+  engine=engines[appId];engine.setViewport(desktop.clientWidth,desktop.clientHeight);
+  selectedId=engine.activeWindowId;renderLibrary();render();
 }));
 const observer=new ResizeObserver(()=>{engine.setViewport(desktop.clientWidth,desktop.clientHeight);});
 observer.observe(desktop);
