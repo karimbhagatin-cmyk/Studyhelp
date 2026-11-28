@@ -1,0 +1,50 @@
+import pytest
+
+from app.domain.engine import resume_thread, start_thread, submit_answer
+from app.storage.sqlite_repository import SQLiteThreadRepository
+
+
+def load_topic_map():
+    import json
+    from pathlib import Path
+
+    return json.loads((Path(__file__).parents[1] / "app/content/topics.json").read_text())
+
+
+def test_thread_survives_repository_reopen_and_resumes_exact_step(tmp_path):
+    topic_map = load_topic_map()
+    database = tmp_path / "studyhelp.sqlite3"
+    repository = SQLiteThreadRepository(database)
+
+    thread = start_thread(topic_map, "quadratic_factorisation", thread_id="resume-check")
+    thread = submit_answer(thread, topic_map, "3x + 6")
+    repository.save(thread)
+
+    # Simulate the application process closing and a new repository opening.
+    reopened = SQLiteThreadRepository(database)
+    restored = reopened.get("resume-check")
+
+    assert restored is not None
+    assert restored["phase"] == "diagnose"
+    assert restored["item_index"] == 1
+    assert len(restored["history"]) == 1
+    resumed = resume_thread(restored, topic_map)
+    assert resumed["next_action"]["question"] == "Expand 2(x + 5)."
+
+
+def test_repository_updates_existing_thread_without_duplicate(tmp_path):
+    topic_map = load_topic_map()
+    repository = SQLiteThreadRepository(tmp_path / "studyhelp.sqlite3")
+    thread = start_thread(topic_map, "quadratic_factorisation", thread_id="same-thread")
+    repository.save(thread)
+    thread = submit_answer(thread, topic_map, "3x + 6")
+    repository.save(thread)
+
+    assert repository.get("same-thread")["item_index"] == 1
+    assert len(repository.list_threads()) == 1
+
+
+def test_repository_rejects_thread_without_id(tmp_path):
+    repository = SQLiteThreadRepository(tmp_path / "studyhelp.sqlite3")
+    with pytest.raises(ValueError):
+        repository.save({"phase": "diagnose"})
