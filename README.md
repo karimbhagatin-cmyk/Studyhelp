@@ -34,7 +34,17 @@ pytest
 
 On Windows, activate the environment with `.venv\\Scripts\\activate` instead of the `source` command.
 
-The executable core now contains the topic map, prerequisite graph validation, deterministic adaptive diagnostic/remediation engine, and a SQLite repository for complete study-thread snapshots. The SQLite repository can save, reload and list threads; the engine can reconstruct the next action from a reloaded thread. Automated tests run through GitHub Actions on pushes to `main` and pull requests. The browser/API layer remains the next implementation step.
+The executable core now contains the topic map, prerequisite graph validation, deterministic adaptive diagnostic/remediation engine, SQLite persistence, and a FastAPI backend. Threads are saved after each API state transition and can be resumed after the application is restarted. Automated tests run through GitHub Actions on pushes to `main` and pull requests.
+
+## Run the API locally
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The API is available at `http://127.0.0.1:8000`; interactive API documentation is at `http://127.0.0.1:8000/docs`. By default, the SQLite database is created at `data/studyhelp.sqlite3`. Set `STUDYHELP_DATABASE` to use another path.
+
+See [API notes](docs/API.md) for the initial endpoints and request examples. A student-facing browser interface and GitHub Pages deployment are the next layer; Pages will host the static interface, while the Python API and database must run on a separate application host.
 
 ## Repository
 
