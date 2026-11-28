@@ -7,6 +7,7 @@ thread is a plain serialisable dictionary so it can be persisted by any adapter.
 from __future__ import annotations
 
 from copy import deepcopy
+import random
 from uuid import uuid4
 
 from app.domain.graph import prerequisite_order, validate_topic_map
@@ -131,6 +132,17 @@ def start_thread(
     }
     thread["next_action"] = _action(thread, topic_map)
     return thread
+
+
+
+def start_random_thread(topic_map: dict, rng=None, thread_id: str | None = None) -> dict:
+    """Select a configured target and start it through the shared learning engine."""
+    validate_topic_map(topic_map)
+    chooser = rng if rng is not None else random
+    target_id = chooser.choice(sorted(topic_map["targets"]))
+    return start_thread(
+        topic_map, target_id, entry_mode="random", thread_id=thread_id
+    )
 
 
 def continue_after_explanation(thread: dict, topic_map: dict) -> dict:
