@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from app.domain.engine import resume_thread, start_thread, submit_answer
+from app.domain.engine import continue_after_explanation, resume_thread, start_thread, submit_answer
 from app.storage.sqlite_repository import SQLiteThreadRepository
 
 
@@ -75,3 +75,27 @@ def test_repository_closes_each_database_connection(tmp_path, monkeypatch):
     for connection in opened:
         with pytest.raises(sqlite3.ProgrammingError):
             connection.execute("SELECT 1")
+
+
+
+def test_explanation_and_its_history_survive_repository_reload(tmp_path):
+    topic_map = load_topic_map()
+    database = tmp_path / "explanation.sqlite3"
+    repository = SQLiteThreadRepository(database)
+    thread = start_thread(
+        topic_map, "quadratic_factorisation", thread_id="explanation-check"
+    )
+
+    submit_answer(thread, topic_map, "not correct")
+    submit_answer(thread, topic_map, "still not correct")
+    assert thread["phase"] == "teach"
+
+    continue_after_explanation(thread, topic_map)
+    repository.save(thread)
+
+    restored = SQLiteThreadRepository(database).get("explanation-check")
+    assert restored is not None
+    assert restored["explanations_seen"] == ["expanding_brackets"]
+    assert restored["history"][-1]["phase"] == "teach"
+    assert restored["history"][-1]["explanation"] == topic_map["concepts"]["expanding_brackets"]["explanation"]
+    assert restored["phase"] == "practice"
