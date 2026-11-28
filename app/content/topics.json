@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "targets": {
+    "quadratic_factorisation": {
+      "title": "Solving quadratic equations by factorisation",
+      "class_level": "9-10",
+      "subject": "Mathematics",
+      "prerequisites": ["factorisation", "zero_product_property"],
+      "target_challenge": {
+        "prompt": "Solve x² + 5x + 6 = 0 by factorisation.",
+        "answer": ["x = -2 and x = -3", "x=-2,-3", "-2, -3"]
+      }
+    }
+  },
+  "concepts": {
+    "expanding_brackets": {
+      "title": "Multiplying brackets",
+      "prerequisites": [],
+      "diagnostic": [
+        {"prompt": "Expand 3(x + 2).", "answer": ["3x + 6", "3x+6"]},
+        {"prompt": "Expand 2(x + 5).", "answer": ["2x + 10", "2x+10"]}
+      ],
+      "explanation": "Multiply the term outside the bracket by every term inside it. For example, 3(x + 2) = 3 × x + 3 × 2 = 3x + 6.",
+      "practice": {"prompt": "Expand 4(x + 3).", "answer": ["4x + 12", "4x+12"]},
+      "retest": [
+        {"prompt": "Expand 5(x + 2).", "answer": ["5x + 10", "5x+10"]},
+        {"prompt": "Expand 2(3x + 4).", "answer": ["6x + 8", "6x+8"]}
+      ]
+    },
+    "factorisation": {
+      "title": "Factorising simple quadratic expressions",
+      "prerequisites": ["expanding_brackets"],
+      "diagnostic": [
+        {"prompt": "Factorise x² + 5x + 6.", "answer": ["(x + 2)(x + 3)", "(x+2)(x+3)", "(x+3)(x+2)", "(x + 3)(x + 2)"]},
+        {"prompt": "Factorise x² + 7x + 12.", "answer": ["(x + 3)(x + 4)", "(x+3)(x+4)", "(x+4)(x+3)", "(x + 4)(x + 3)"]}
+      ],
+      "explanation": "For x² + bx + c, find two numbers that multiply to c and add to b. For x² + 5x + 6, the numbers are 2 and 3, so the expression becomes (x + 2)(x + 3).",
+      "practice": {"prompt": "Factorise x² + 6x + 8.", "answer": ["(x + 2)(x + 4)", "(x+2)(x+4)", "(x+4)(x+2)", "(x + 4)(x + 2)"]},
+      "retest": [
+        {"prompt": "Factorise x² + 8x + 15.", "answer": ["(x + 3)(x + 5)", "(x+3)(x+5)", "(x+5)(x+3)", "(x + 5)(x + 3)"]},
+        {"prompt": "Factorise x² + 9x + 20.", "answer": ["(x + 4)(x + 5)", "(x+4)(x+5)", "(x+5)(x+4)", "(x + 5)(x + 4)"]}
+      ]
+    },
+    "zero_product_property": {
+      "title": "Zero-product property",
+      "prerequisites": [],
+      "diagnostic": [
+        {"prompt": "If (x + 2)(x + 3) = 0, what are the two possible values of x?", "answer": ["x = -2 and x = -3", "x=-2,-3", "-2 and -3", "-2,-3"]},
+        {"prompt": "If (x - 4)(x + 1) = 0, what are the two possible values of x?", "answer": ["x = 4 and x = -1", "x=4,-1", "4 and -1", "4,-1"]}
+      ],
+      "explanation": "If two factors multiply to make zero, at least one factor must be zero. Set each bracket equal to zero and solve separately.",
+      "practice": {"prompt": "Solve (x - 5)(x + 2) = 0.", "answer": ["x = 5 and x = -2", "x=5,-2", "5 and -2", "5,-2"]},
+      "retest": [
+        {"prompt": "Solve (x - 3)(x + 4) = 0.", "answer": ["x = 3 and x = -4", "x=3,-4", "3 and -4", "3,-4"]},
+        {"prompt": "Solve (x + 6)(x - 2) = 0.", "answer": ["x = -6 and x = 2", "x=-6,2", "-6 and 2", "-6,2"]}
+      ]
+    }
+  }
+}
