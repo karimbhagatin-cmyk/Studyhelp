@@ -105,12 +105,15 @@
     $('explanation').classList.toggle('hidden', action.kind !== 'explanation');
     $('answerForm').classList.toggle('hidden', !['diagnostic_question','practice_question','retest_question','target_challenge'].includes(action.kind));
     $('continueActions').classList.toggle('hidden', action.kind !== 'explanation');
-    $('feedback').textContent = thread.history?.length ? 'Answers recorded: ' + thread.history.length : '';
+    const mastered = Object.values(thread.concept_states || {}).filter(state => state === 'mastered').length;
+    const assessed = Object.values(thread.concept_states || {}).filter(state => state !== 'not_assessed').length;
+    const total = Object.keys(thread.concept_states || {}).length;
+    $('feedback').textContent = thread.last_feedback || (thread.history?.length ? 'Your answers are saved.' : '');
+    $('threadInfo').textContent = 'Session: ' + currentThread + ' · Concepts assessed: ' + assessed + ' · Mastered: ' + mastered + ' · Total concepts: ' + total;
     if (action.kind === 'completed') {
       $('prompt').textContent = action.message || 'Session complete.';
       $('feedback').textContent = 'Your session is saved. You can resume or revisit it later.';
     }
-    $('threadInfo').textContent = 'Session: ' + currentThread;
     $('answer').value = '';
   }
   async function start(mode) {
