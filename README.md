@@ -34,7 +34,7 @@ pytest
 
 On Windows, activate the environment with `.venv\\Scripts\\activate` instead of the `source` command.
 
-The first executable slice currently contains the topic map, prerequisite graph validation, and deterministic adaptive diagnostic/remediation engine. SQLite persistence and the browser/API layer are subsequent implementation steps.
+The executable core now contains the topic map, prerequisite graph validation, deterministic adaptive diagnostic/remediation engine, and a SQLite repository for complete study-thread snapshots. The SQLite repository can save, reload and list threads; the engine can reconstruct the next action from a reloaded thread. Automated tests run through GitHub Actions on pushes to `main` and pull requests. The browser/API layer remains the next implementation step.
 
 ## Repository
 
