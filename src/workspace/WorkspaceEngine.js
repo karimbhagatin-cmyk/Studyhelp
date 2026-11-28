@@ -40,6 +40,9 @@ export class WorkspaceEngine {
 
   add(component, options = {}) {
     if (!component || !component.type) throw new TypeError("A component type is required.");
+    if (component.appId && component.appId !== this.appId) {
+      throw new Error(`Component belongs to ${component.appId}, not ${this.appId}.`);
+    }
     const id = options.id || this.idFactory();
     if (this.windows.some((item) => item.id === id)) throw new Error(`Duplicate window id: ${id}`);
     const win = {
@@ -50,9 +53,11 @@ export class WorkspaceEngine {
       geometry: {
         x: options.x ?? 40 + this.windows.length * 24,
         y: options.y ?? 40 + this.windows.length * 24,
-        width: options.width ?? this.defaults.defaultWidth,
-        height: options.height ?? this.defaults.defaultHeight,
+        width: options.width ?? component.defaultWidth ?? this.defaults.defaultWidth,
+        height: options.height ?? component.defaultHeight ?? this.defaults.defaultHeight,
       },
+      minWidth: component.minWidth ?? this.defaults.minWidth,
+      minHeight: component.minHeight ?? this.defaults.minHeight,
       restoreGeometry: null, zIndex: 1, groupId: null,
       linkGroup: options.linkGroup || null, pinned: Boolean(options.pinned),
     };
@@ -150,8 +155,8 @@ export class WorkspaceEngine {
   resize(id, width, height) {
     const win = this._window(id);
     if (win.state === "maximized") this.unmaximize(id);
-    win.geometry.width = Math.max(this.defaults.minWidth, Number(width));
-    win.geometry.height = Math.max(this.defaults.minHeight, Number(height));
+    win.geometry.width = Math.max(win.minWidth ?? this.defaults.minWidth, Number(width));
+    win.geometry.height = Math.max(win.minHeight ?? this.defaults.minHeight, Number(height));
     this._touch(win);
     return clone(win);
   }
