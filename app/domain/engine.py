@@ -94,6 +94,7 @@ def _set_next_concept(thread: dict, topic_map: dict) -> None:
             thread["phase"] = "diagnose"
             thread["item_index"] = 0
             thread["diagnostic_correct"] = []
+            thread["retest_correct"] = []
             return
     thread["current_concept_id"] = None
     thread["phase"] = "target_challenge"
@@ -122,6 +123,7 @@ def start_thread(
         },
         "evidence": {},
         "history": [],
+        "explanations_seen": [],
         "phase": "diagnose" if order else "target_challenge",
         "current_concept_id": order[0] if order else None,
         "item_index": 0,
@@ -148,6 +150,14 @@ def start_random_thread(topic_map: dict, rng=None, thread_id: str | None = None)
 def continue_after_explanation(thread: dict, topic_map: dict) -> dict:
     if thread["phase"] != "teach":
         raise ValueError("An explanation can only be continued from the teach phase.")
+    concept_id = thread["current_concept_id"]
+    explanation = topic_map["concepts"][concept_id]["explanation"]
+    thread.setdefault("explanations_seen", []).append(concept_id)
+    thread["history"].append({
+        "phase": "teach",
+        "concept_id": concept_id,
+        "explanation": explanation,
+    })
     thread["phase"] = "practice"
     thread["next_action"] = _action(thread, topic_map)
     return thread
