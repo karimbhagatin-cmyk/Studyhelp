@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.domain.engine import (
@@ -30,6 +31,21 @@ class AnswerRequest(BaseModel):
 
 def create_app(database_path: str | Path | None = None) -> FastAPI:
     app = FastAPI(title="Adaptive Learning API", version="0.1.0")
+    allowed_origins = [
+        origin.strip()
+        for origin in os.environ.get(
+            "STUDYHELP_ALLOWED_ORIGINS",
+            "https://karimbhagatin-cmyk.github.io,http://localhost:8000,http://127.0.0.1:8000",
+        ).split(",")
+        if origin.strip()
+    ]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
+    )
     content_path = Path(__file__).parent / "content" / "topics.json"
     topic_map = json.loads(content_path.read_text(encoding="utf-8"))
     db_path = database_path or os.environ.get(
