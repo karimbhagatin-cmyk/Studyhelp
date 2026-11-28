@@ -115,7 +115,15 @@ export class WorkspaceEngine {
     this._window(id);
     this.windows = this.windows.filter((win) => win.id !== id);
     for (const group of this.groups) group.windowIds = group.windowIds.filter((windowId) => windowId !== id);
-    this.groups = this.groups.filter((group) => group.windowIds.length > 1);
+    const retainedGroups = [];
+    for (const group of this.groups) {
+      if (group.windowIds.length > 1) {
+        retainedGroups.push(group);
+      } else {
+        group.windowIds.forEach((windowId) => { this._window(windowId).groupId = null; });
+      }
+    }
+    this.groups = retainedGroups;
     if (this.activeWindowId === id) this.activeWindowId = this._topVisible()?.id || null;
     return true;
   }
