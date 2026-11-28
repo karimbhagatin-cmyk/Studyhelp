@@ -23,7 +23,18 @@ The first demonstrator will use a deliberately small, hand-authored topic map. I
 
 The implementation plan and milestone acceptance criteria are in [docs/](docs/).
 
-The initial prototype is designed to run locally with Python. Detailed setup instructions will be added with the first executable implementation.
+The initial prototype is designed to run locally with Python 3.11 or later.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest
+```
+
+On Windows, activate the environment with `.venv\\Scripts\\activate` instead of the `source` command.
+
+The first executable slice currently contains the topic map, prerequisite graph validation, and deterministic adaptive diagnostic/remediation engine. SQLite persistence and the browser/API layer are subsequent implementation steps.
 
 ## Repository
 
