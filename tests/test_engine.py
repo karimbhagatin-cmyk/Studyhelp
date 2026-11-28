@@ -36,6 +36,9 @@ def test_gap_is_taught_retested_and_original_target_is_restored():
 
     # Explanation, focused practice, then two successful retest answers.
     continue_after_explanation(thread, TOPICS)
+    assert "factorisation" in thread["explanations_seen"]
+    assert thread["history"][-1]["phase"] == "teach"
+    assert thread["history"][-1]["explanation"] == TOPICS["concepts"]["factorisation"]["explanation"]
     submit_answer(thread, TOPICS, "(x + 2)(x + 4)")
     submit_answer(thread, TOPICS, "(x + 3)(x + 5)")
     submit_answer(thread, TOPICS, "(x + 4)(x + 5)")
