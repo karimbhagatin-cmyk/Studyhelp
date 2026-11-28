@@ -33,7 +33,7 @@ def test_gap_is_taught_retested_and_original_target_is_restored():
     answer_all_diagnostics(thread, ["x² + 5x + 6", "x² + 7x + 12"])
     assert thread["concept_states"]["factorisation"] == "not_learned"
     assert thread["phase"] == "teach"
-    assert thread["last_feedback"] == "Not quite. Continue with the next step; we will use your answers to guide the lesson."
+    assert thread["last_feedback"] == "This concept needs another explanation and practice round."
     assert thread["next_action"]["kind"] == "explanation"
 
     # Explanation, focused practice, then two successful retest answers.
