@@ -78,3 +78,31 @@ def test_target_challenge_can_be_retried_and_completion_is_persisted(tmp_path):
     assert resumed.status_code == 200
     assert resumed.json()["completed"] is True
     assert resumed.json()["target_state"] == "mastered"
+
+
+def test_api_preserves_remediation_state_and_explanation_history_after_restart(tmp_path):
+    database = tmp_path / "remediation-resume.sqlite3"
+    client = TestClient(create_app(database))
+    created = client.post("/api/threads", json={
+        "entry_mode": "seeded",
+        "target_id": "quadratic_factorisation",
+    })
+    thread_id = created.json()["thread_id"]
+
+    for answer in ["3x + 6", "2x + 10", "x² + 5x + 6", "x² + 7x + 12"]:
+        response = client.post(f"/api/threads/{thread_id}/answers", json={"response": answer})
+        assert response.status_code == 200
+    assert response.json()["phase"] == "teach"
+
+    response = client.post(f"/api/threads/{thread_id}/continue")
+    assert response.status_code == 200
+    assert response.json()["phase"] == "practice"
+
+    restarted = TestClient(create_app(database))
+    resumed = restarted.get(f"/api/threads/{thread_id}")
+    assert resumed.status_code == 200
+    state = resumed.json()
+    assert state["phase"] == "practice"
+    assert state["explanations_seen"] == ["factorisation"]
+    assert state["history"][-1]["phase"] == "teach"
+    assert state["next_action"]["kind"] == "practice_question"
