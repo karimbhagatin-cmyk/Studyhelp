@@ -121,6 +121,7 @@ def start_thread(
         "concept_states": {
             concept_id: "not_assessed" for concept_id in topic_map["concepts"]
         },
+        "target_state": "not_assessed",
         "evidence": {},
         "history": [],
         "explanations_seen": [],
@@ -244,11 +245,10 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
             "phase": phase, "target_id": thread["original_target_id"],
             "question": question["prompt"], "response": response, "correct": correct,
         })
-        thread["concept_states"][thread["original_target_id"]] = (
-            "mastered" if correct else "partial"
-        )
-        thread["completed"] = True
-        thread["phase"] = "completed"
+        thread["target_state"] = "mastered" if correct else "partial"
+        if correct:
+            thread["completed"] = True
+            thread["phase"] = "completed"
 
     else:
         raise ValueError(f"Cannot submit an answer during phase '{phase}'.")
@@ -271,5 +271,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
 def resume_thread(thread: dict, topic_map: dict) -> dict:
     """Rebuild the next action from persisted state without restarting diagnosis."""
     restored = deepcopy(thread)
+    # Backward-compatible default for threads saved before target_state existed.
+    restored.setdefault("target_state", "not_assessed")
     restored["next_action"] = _action(restored, topic_map)
     return restored
