@@ -17,9 +17,11 @@ Use the seeded target **solving quadratic equations by factorisation**.
 7. Update the concept state using the retest evidence.
 8. Continue through any remaining required dependencies.
 9. Return to a challenge on the original quadratic-equation target.
-10. Persist the thread and its complete interaction history.
-11. Close/restart the application process.
-12. Resume using the thread ID and continue from the saved next action, without repeating completed diagnostics.
+10. If the learner answers the original target challenge incorrectly, keep the thread open and allow another attempt without restarting prerequisite diagnosis.
+11. Mark the target mastered and complete the thread only after a correct target response.
+12. Persist the thread and its complete interaction history.
+13. Close/restart the application process.
+14. Resume using the thread ID and continue from the saved next action, without repeating completed diagnostics.
 
 ## Random mode
 
