@@ -129,3 +129,8 @@ def test_api_rejects_unknown_threads_and_empty_answers(tmp_path):
         f"/api/threads/{thread_id}/answers", json={"response": ""}
     )
     assert empty.status_code == 422
+
+    whitespace = client.post(
+        f"/api/threads/{thread_id}/answers", json={"response": "   "}
+    )
+    assert whitespace.status_code == 422
