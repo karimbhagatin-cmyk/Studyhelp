@@ -190,3 +190,11 @@ def test_root_answers_are_order_independent():
     assert is_correct("-3, -2", ["x = -2 and x = -3"])
     assert is_correct("x=-3 and x=-2", ["-2, -3"])
     assert not is_correct("-2, 3", ["x = -2 and x = -3"])
+
+
+def test_factorisation_question_requires_factorised_form():
+    from app.domain.answers import is_correct
+
+    assert is_correct("(x + 3)(x + 2)", ["(x + 2)(x + 3)"])
+    assert is_correct("(x + 3)*(x + 2)", ["(x + 2)(x + 3)"])
+    assert not is_correct("x² + 5x + 6", ["(x + 2)(x + 3)"])
