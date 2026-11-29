@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.domain.engine import (
     continue_after_explanation,
@@ -27,6 +27,11 @@ class StartThreadRequest(BaseModel):
 
 class AnswerRequest(BaseModel):
     response: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("response", mode="before")
+    @classmethod
+    def strip_response(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 
 def create_app(database_path: str | Path | None = None) -> FastAPI:
