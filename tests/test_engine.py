@@ -171,3 +171,22 @@ def test_completed_thread_rejects_additional_answers():
     import pytest
     with pytest.raises(ValueError, match="already completed"):
         submit_answer(thread, TOPICS, "another answer")
+
+
+def test_equivalent_polynomial_answers_are_accepted_safely():
+    from app.domain.answers import is_correct
+
+    assert is_correct("6 + 3x", ["3x + 6"])
+    assert is_correct("x*x + 5*x + 6", ["x² + 5x + 6"])
+    assert is_correct("(x+3)(x+2)", ["(x + 2)(x + 3)"])
+    assert is_correct("x² + 5x + 6", ["(x + 2)(x + 3)"])
+    assert not is_correct("x² + 5x + 7", ["x² + 5x + 6"])
+    assert not is_correct("__import__('os').system('id')", ["x² + 5x + 6"])
+
+
+def test_root_answers_are_order_independent():
+    from app.domain.answers import is_correct
+
+    assert is_correct("-3, -2", ["x = -2 and x = -3"])
+    assert is_correct("x=-3 and x=-2", ["-2, -3"])
+    assert not is_correct("-2, 3", ["x = -2 and x = -3"])
