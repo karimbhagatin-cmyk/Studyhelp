@@ -42,7 +42,7 @@ Use a small Python application with clear separation between the learning domain
 - **Application/API:** FastAPI.
 - **Validation:** Pydantic models.
 - **Persistence:** SQLite for the prototype.
-- **Interface:** A lightweight mobile-first browser interface served by the application; avoid a separate frontend build system initially.
+- **Interface:** A lightweight mobile-first static browser interface in `site/`, published through GitHub Pages. It calls the FastAPI service; the API is hosted separately. Avoid a frontend build system initially.
 - **Tests:** pytest.
 - **Content:** Version-controlled, hand-authored topic and question definitions in JSON or Python data modules.
 
@@ -60,11 +60,9 @@ app/
   content/
     topics.json           # Initial topic and prerequisite definitions
   storage/
-    repository.py         # Persistence interface
     sqlite_repository.py  # SQLite implementation
-  web/
-    templates/
-    static/
+site/
+  index.html              # Static mobile-first student interface
 tests/
   test_graph.py
   test_engine.py
