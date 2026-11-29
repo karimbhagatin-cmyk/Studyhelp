@@ -52,10 +52,18 @@ def _roots(value):
     try: return frozenset(Fraction(n) for n in nums)
     except (ValueError,ZeroDivisionError): return None
 
+def _is_factorised_form(value):
+    compact = str(value).lower().replace(" ", "")
+    return bool(re.search(r"\\)\\*?\\(", compact))
+
+
 def is_correct(response, accepted_answers):
     if any(_normalise(response)==_normalise(a) for a in accepted_answers): return True
     roots=_roots(response)
     if roots is not None and any(_roots(a)==roots for a in accepted_answers): return True
-    candidate=_poly(response)
-    if candidate is not None and any(_poly(a)==candidate for a in accepted_answers): return True
+    # A factorisation question requires a factorised representation, not merely
+    # an expanded expression with the same polynomial value.
+    if _is_factorised_form(response):
+        candidate=_poly(response)
+        if candidate is not None and any(_is_factorised_form(a) and _poly(a)==candidate for a in accepted_answers): return True
     return False
