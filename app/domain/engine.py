@@ -11,19 +11,9 @@ import random
 from uuid import uuid4
 
 from app.domain.graph import prerequisite_order, validate_topic_map
+from app.domain.answers import is_correct
 
 KNOWLEDGE_STATES = {"not_assessed", "not_learned", "partial", "mastered"}
-
-
-def _normalise(value: str) -> str:
-    return " ".join(
-        value.lower().replace("²", "2").replace("×", "*").replace(" ", "").split()
-    ).replace(" ", "")
-
-
-def _is_correct(response: str, accepted_answers: list[str]) -> bool:
-    candidate = _normalise(str(response))
-    return any(candidate == _normalise(answer) for answer in accepted_answers)
 
 
 def _action(thread: dict, topic_map: dict) -> dict:
@@ -175,7 +165,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
 
     if phase == "diagnose":
         question = topic_map["concepts"][concept_id]["diagnostic"][thread["item_index"]]
-        correct = _is_correct(response, question["answer"])
+        correct = is_correct(response, question["answer"])
         thread["diagnostic_correct"].append(correct)
         thread["history"].append({
             "phase": phase, "concept_id": concept_id,
@@ -200,7 +190,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
     elif phase == "practice":
         concept = topic_map["concepts"][concept_id]
         question = concept["practice"]
-        correct = _is_correct(response, question["answer"])
+        correct = is_correct(response, question["answer"])
         thread["history"].append({
             "phase": phase, "concept_id": concept_id,
             "question": question["prompt"], "response": response, "correct": correct,
@@ -211,7 +201,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
 
     elif phase == "retest":
         question = topic_map["concepts"][concept_id]["retest"][thread["item_index"]]
-        correct = _is_correct(response, question["answer"])
+        correct = is_correct(response, question["answer"])
         thread["retest_correct"].append(correct)
         thread["history"].append({
             "phase": phase, "concept_id": concept_id,
@@ -240,7 +230,7 @@ def submit_answer(thread: dict, topic_map: dict, response: str) -> dict:
     elif phase == "target_challenge":
         target = topic_map["targets"][thread["original_target_id"]]
         question = target["target_challenge"]
-        correct = _is_correct(response, question["answer"])
+        correct = is_correct(response, question["answer"])
         thread["history"].append({
             "phase": phase, "target_id": thread["original_target_id"],
             "question": question["prompt"], "response": response, "correct": correct,
