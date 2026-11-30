@@ -54,7 +54,7 @@ def _roots(value):
 
 def _is_factorised_form(value):
     compact = str(value).lower().replace(" ", "")
-    return bool(re.search(r"\\)\\*?\\(", compact))
+    return bool(re.search(r"\)\*?\(", compact))
 
 
 def is_correct(response, accepted_answers):
