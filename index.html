@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Adaptive Workspace</title>
+  <link rel="stylesheet" href="./src/workspace/workspace.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>Workspace</strong><small>Shared window engine</small></div></div>
+      <div class="app-switch" role="group" aria-label="Application">
+        <button data-app="studyhelp" class="app-tab active">Studyhelp</button>
+        <button data-app="tradeforge" class="app-tab">Tradeforge</button>
+      </div>
+      <div class="top-actions">
+        <button id="save-layout" class="quiet-button">Save layout</button>
+        <button id="restore-layout" class="quiet-button">Restore</button>
+        <button id="tile-all" class="quiet-button">Tile</button>
+        <button id="cascade-all" class="quiet-button">Cascade</button>
+      </div>
+    </header>
+    <main class="main-area">
+      <aside class="library-panel">
+        <div class="panel-heading"><div><span class="eyebrow">COMPONENT LIBRARY</span><h2>Add to workspace</h2></div><span id="component-count" class="count-pill">0</span></div>
+        <label class="search-box"><span>⌕</span><input id="component-search" type="search" placeholder="Find a component"></label>
+        <div id="category-list" class="category-list"></div>
+        <div id="component-list" class="component-list"></div>
+        <div class="library-foot">Components are registered separately by each application. Window controls remain shared.</div>
+      </aside>
+      <section class="desktop-area">
+        <div class="desktop-toolbar"><div><span class="eyebrow" id="workspace-label">STUDYHELP WORKSPACE</span><span id="window-count" class="window-count">0 windows</span></div><button id="clear-workspace" class="text-button">Clear workspace</button></div>
+        <div id="desktop" class="desktop" aria-label="Workspace desktop">
+          <div id="empty-state" class="empty-state"><div class="empty-symbol">＋</div><h2>Your workspace is empty</h2><p>Add a component from the library to begin. Each window can be moved, resized and configured independently.</p></div>
+          <div id="window-layer" class="window-layer"></div>
+        </div>
+        <div id="dock" class="dock"><span class="dock-label">MINIMISED</span><div id="dock-items" class="dock-items"><span class="dock-empty">No minimised windows</span></div></div>
+      </section>
+      <aside class="inspector-panel">
+        <div class="panel-heading"><div><span class="eyebrow">INSPECTOR</span><h2>Window settings</h2></div></div>
+        <div id="inspector-content" class="inspector-content"><div class="inspector-empty">Select a window to view its settings.</div></div>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./src/workspace/workspace-app.js"></script>
+</body>
+</html>
