@@ -1,7 +1,0 @@
-{
-  "id":"./","name":"Lyrn Number Sense","short_name":"Lyrn Maths",
-  "description":"Short, interactive mathematics learning sessions.",
-  "start_url":"./","scope":"./","display":"standalone","orientation":"portrait",
-  "background_color":"#101827","theme_color":"#101827",
-  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
