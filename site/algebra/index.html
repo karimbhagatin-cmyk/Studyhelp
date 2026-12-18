@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Lyrn | Algebra Sprint 01</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#101827;color:#edf2f8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1c3450 0,transparent 36%),#101827;min-height:100vh;padding:22px 15px 40px}
+main{max-width:680px;margin:auto}.brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#9eb5d1}.tag{display:inline-block;border:1px solid #38516d;border-radius:999px;padding:6px 10px;font-size:11px;color:#c5d6e9;margin-top:16px}
+h1{font-size:clamp(29px,7vw,42px);line-height:1.06;margin:13px 0 9px;letter-spacing:-.04em}.sub{color:#aebdd0;line-height:1.55;margin:0 0 20px}
+.card{background:#182437;border:1px solid #2b405a;border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:#aebdd0;font-size:13px}.progress{height:7px;border-radius:9px;background:#30415a;overflow:hidden;margin:12px 0 5px}.bar{height:100%;width:0;background:#6bd6b0;transition:width .25s}
+h2{font-size:19px;margin:4px 0 10px}.step{font-size:11px;color:#9eb5d1;letter-spacing:.12em;font-weight:800}
+.math{font-size:clamp(25px,7vw,34px);font-weight:750;letter-spacing:.01em;text-align:center;padding:21px 10px;color:#fff}
+.explain{background:#111c2b;border:1px solid #30445e;padding:14px;border-radius:12px;line-height:1.65;color:#d9e5f2}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}
+input{width:100%;padding:14px;border:1px solid #49617e;border-radius:11px;background:#0f1a29;color:#fff;font:inherit;font-size:17px}
+button{border:0;border-radius:11px;padding:13px 16px;font:inherit;font-weight:750;background:#80e0bd;color:#10251f;cursor:pointer}
+button.alt{background:#2b3d55;color:#edf2f8}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.feedback{min-height:25px;margin-top:12px;font-size:14px;line-height:1.5}.good{color:#82e3bb}.bad{color:#ffbd91}.hint{color:#c8d7e8}
+.hidden{display:none!important}.footer{font-size:12px;color:#8193aa;text-align:center;margin-top:22px;line-height:1.6}
+.pill{font-size:11px;color:#a8c4df;border:1px solid #3a536f;padding:5px 9px;border-radius:99px}
+a{color:#a9d9ff}
+@media(min-width:540px){body{padding-top:38px}.card{padding:23px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">LYRN · MICRO-LESSON 001</div>
+  <span class="tag">ALGEBRA SPRINT · FACTORISATION</span>
+  <h1>Make the brackets.<br>Understand the pattern.</h1>
+  <p class="sub">A short practice session for school mathematics. Learn one method, try it, check your answer and move to the next challenge.</p>
+
+  <section class="card" id="intro">
+    <div class="row"><span class="step">TODAY'S GOAL</span><span class="pill">10–15 minutes</span></div>
+    <h2>Factorising simple expressions</h2>
+    <p class="muted">You will practise taking out a common factor and factorising simple quadratics. No sign-in. Your progress stays on this device.</p>
+    <div class="explain"><b>Remember:</b> Factorising reverses expanding. You rewrite an expression as a product of simpler factors.</div>
+    <div class="actions"><button id="start">Start the sprint</button><button class="alt" id="reset">Reset progress</button></div>
+  </section>
+
+  <section class="card hidden" id="lesson" aria-live="polite">
+    <div class="row"><span class="step" id="stepLabel">CHALLENGE 1 OF 5</span><span class="pill" id="score">0 correct</span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <h2 id="title">Take out the common factor</h2>
+    <div class="math" id="question"></div>
+    <div class="explain" id="teaching"></div>
+    <label for="answer">Write your factorised answer</label>
+    <input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Example: 3(x + 2)">
+    <div class="actions"><button id="check">Check answer</button><button class="alt" id="hint">Show a hint</button></div>
+    <div class="feedback" id="feedback" role="status"></div>
+    <div class="actions hidden" id="nextWrap"><button id="next">Next challenge</button></div>
+  </section>
+
+  <section class="card hidden" id="finish">
+    <div class="step">SPRINT COMPLETE</div>
+    <h2>Good work. Keep the method.</h2>
+    <div class="math" id="result">0 / 5</div>
+    <p class="muted" id="summary"></p>
+    <div class="explain"><b>What to remember</b><br>1. Find the greatest common factor first.<br>2. For x² + bx + c, find two numbers that multiply to c and add to b.<br>3. Expand your brackets to check your result.</div>
+    <div class="actions"><button id="again">Practise again</button><button class="alt" id="share">Share this tool</button></div>
+  </section>
+  <p class="footer">Lyrn · Learn better, one step at a time.<br>This practice tool does not collect names or send answers to a server.</p>
+</main>
+<script>
+(()=>{
+const tasks=[
+ {title:"Take out the common factor",q:"6x + 12",teach:"Both terms are divisible by 6. Take 6 outside the bracket, then divide each term by 6.",hint:"What is the largest number that divides both 6 and 12?",answers:["6(x+2)","6(x + 2)"],why:"6x + 12 = 6(x + 2). Expanding the bracket gives the original expression."},
+ {title:"Take out the common factor",q:"8x − 20",teach:"Look for the greatest common factor of 8 and 20. Keep the minus sign inside the bracket.",hint:"The greatest common factor is 4.",answers:["4(2x-5)","4(2x - 5)","4(2x−5)"],why:"8x − 20 = 4(2x − 5). Check: 4 × 2x = 8x and 4 × −5 = −20."},
+ {title:"Factorise a simple quadratic",q:"x² + 5x + 6",teach:"Find two numbers that multiply to +6 and add to +5. Those numbers are +2 and +3.",hint:"Try the factor pairs of 6: 1 and 6; 2 and 3. Which pair adds to 5?",answers:["(x+2)(x+3)","(x+3)(x+2)","(x + 2)(x + 3)","(x + 3)(x + 2)"],why:"x² + 5x + 6 = (x + 2)(x + 3). Expanding gives x² + 3x + 2x + 6."},
+ {title:"Watch the signs",q:"x² − x − 6",teach:"The two numbers multiply to −6 and add to −1. One is positive and one is negative: −3 and +2.",hint:"A negative product means the signs are different. Which pair has a sum of −1?",answers:["(x-3)(x+2)","(x+2)(x-3)","(x - 3)(x + 2)","(x + 2)(x - 3)"],why:"x² − x − 6 = (x − 3)(x + 2). The middle terms are +2x and −3x, which combine to −x."},
+ {title:"Your independent challenge",q:"x² + 7x + 12",teach:"Now use the method without a worked pair. Find two numbers with product +12 and sum +7.",hint:"The pair is +3 and +4. Put one number in each bracket.",answers:["(x+3)(x+4)","(x+4)(x+3)","(x + 3)(x + 4)","(x + 4)(x + 3)"],why:"x² + 7x + 12 = (x + 3)(x + 4). Check by expanding: x² + 4x + 3x + 12."}
+];
+let index=0,correct=0,answered=false,seenHint=false;
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().replace(/[\s·]/g,"").replace(/−/g,"-").replace(/×/g,"*");
+function load(){const saved=JSON.parse(localStorage.getItem("lyrn_algebra_001")||"null");if(saved&&saved.done){correct=saved.correct||0;index=0;} }
+function showTask(){const t=tasks[index];answered=false;seenHint=false;$("stepLabel").textContent="CHALLENGE "+(index+1)+" OF "+tasks.length;$("score").textContent=correct+" correct";$("bar").style.width=(index/tasks.length*100)+"%";$("title").textContent=t.title;$("question").textContent=t.q;$("teaching").textContent=t.teach;$("answer").value="";$("answer").disabled=false;$("check").disabled=false;$("feedback").textContent="";$("feedback").className="feedback";$("nextWrap").classList.add("hidden");$("hint").disabled=false;}
+function begin(){index=0;correct=0;$("intro").classList.add("hidden");$("finish").classList.add("hidden");$("lesson").classList.remove("hidden");showTask();}
+function save(done=false){localStorage.setItem("lyrn_algebra_001",JSON.stringify({correct,index,done,updated:new Date().toISOString()}));}
+$("start").onclick=begin;$("again").onclick=begin;
+$("reset").onclick=()=>{localStorage.removeItem("lyrn_algebra_001");correct=0;index=0;$("feedback").textContent="Progress reset on this device.";};
+$("hint").onclick=()=>{if(answered)return;seenHint=true;$("feedback").textContent="Hint: "+tasks[index].hint;$("feedback").className="feedback hint";};
+$("check").onclick=()=>{if(answered)return;const val=norm($("answer").value);if(!val){$("feedback").textContent="Enter an answer first.";$("feedback").className="feedback bad";return;}const ok=tasks[index].answers.some(a=>norm(a)===val);answered=true;if(ok){correct++;$("feedback").textContent="Correct. "+tasks[index].why;$("feedback").className="feedback good";}else{$("feedback").textContent="Not quite. "+tasks[index].why;$("feedback").className="feedback bad";} $("answer").disabled=true;$("check").disabled=true;$("hint").disabled=true;$("nextWrap").classList.remove("hidden");$("next").textContent=index===tasks.length-1?"See my result":"Next challenge";$("score").textContent=correct+" correct";save();};
+$("next").onclick=()=>{index++;if(index<tasks.length){showTask();save();}else{finish();}};
+function finish(){$("lesson").classList.add("hidden");$("finish").classList.remove("hidden");$("result").textContent=correct+" / "+tasks.length;$("summary").textContent=correct===tasks.length?"All correct. You are ready for a harder set.":correct>=3?"Good progress. Review the explanations for the questions you missed, then try again.":"Keep practising. Repeat the sprint and focus on the number-pair method."; $("bar").style.width="100%";save(true);}
+$("share").onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:"Lyrn Algebra Sprint",text:"Try this short factorisation practice.",url});else{await navigator.clipboard.writeText(url);$("summary").textContent="Link copied. You can paste it into WhatsApp.";}}catch(e){}};
+load();
+})();
+</script>
+</body></html>
