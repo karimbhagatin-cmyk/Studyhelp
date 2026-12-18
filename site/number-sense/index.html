@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827"><meta name="description" content="A short, interactive introduction to number sense by Lyrn.">
-<link rel="manifest" href="./manifest.webmanifest"><title>Lyrn · Number Sense 001</title>
+<title>Lyrn · Number Sense 001</title>
 <style>
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#101827;color:#edf3fb}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 80% -10%,#254567 0,transparent 48%),#101827}
@@ -41,6 +41,6 @@ document.querySelectorAll(".options[data-answer]").forEach(group=>{let selected=
 check.addEventListener("click",()=>{if(!selected){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}const ok=selected===group.dataset.answer;state.answers[screen.id]=ok;save();feedback.textContent=ok?"That's right. "+explain(screen.id):"Not quite. "+explain(screen.id);feedback.className="feedback "+(ok?"good":"retry");next.disabled=false;check.disabled=true;group.querySelectorAll(".option").forEach(b=>b.disabled=true);});
 next.addEventListener("click",()=>{const i=ids.indexOf(screen.id);show(i===5?6:i+1);});});
 function explain(id){return({step1:"There are six dots, so the total is 6.",step2:"The 5 is in the tens place, so its value is 50.",step3:"709 is greater than 697 because it has 7 hundreds, not 6.",step4:"Add 4 to 16. The next number is 20.",step5:"22 does not end in 0 or 5, so it is not a multiple of 5."})[id]||"";}
-read();if(state.done)show(6);else if(state.step>0&&state.step<6)show(state.step);else show(0);if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{});
+read();if(state.done)show(6);else if(state.step>0&&state.step<6)show(state.step);else show(0);
 })();
 </script></body></html>
