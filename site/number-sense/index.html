@@ -61,7 +61,7 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
   if(n===6)finish();
  }
  function finish(){
-  const score=Object.values(state.answers).filter(Boolean).length;
+  const score=Object.values(state.answers).filter(a=>typeof a==="object"?a.correct===true:a===true).length;
   $("score").textContent=score+" / 5";
   $("resultTitle").textContent=score===5?"Excellent foundation.":"A useful first attempt.";
   $("resultText").textContent=score>=4
@@ -86,7 +86,7 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
     const step=Number(data.state.step);
     if(!Number.isInteger(step)||step<0||step>6)throw Error("Invalid step");
     const valid={step,answers:{},done:!!data.state.done};
-    for(let i=1;i<=5;i++){const v=data.state.answers["step"+i];if(typeof v==="boolean")valid.answers["step"+i]=v;}
+    for(let i=1;i<=5;i++){const v=data.state.answers["step"+i];if(typeof v==="boolean")valid.answers["step"+i]={correct:v,selected:null};else if(v&&typeof v==="object"&&typeof v.correct==="boolean"&&(typeof v.selected==="string"||v.selected===null))valid.answers["step"+i]=v;}
     state=valid;resetQuestionUI();
     Object.keys(state.answers).forEach(id=>{
      const screen=$(id),group=screen.querySelector(".options[data-answer]"),ok=state.answers[id];
@@ -119,7 +119,7 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
   }));
   check.addEventListener("click",()=>{
    if(!selected){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}
-   const ok=selected===group.dataset.answer;state.answers[screen.id]=ok;
+   const ok=selected===group.dataset.answer;state.answers[screen.id]={correct:ok,selected};
    feedback.textContent=(ok?"That's right. ":"Not quite. ")+explanations[screen.id];
    feedback.className="feedback "+(ok?"good":"retry");
    next.disabled=false;check.disabled=true;
