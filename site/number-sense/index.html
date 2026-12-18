@@ -15,7 +15,7 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
 .visual{background:#111e2e;border:1px solid #2e455f;border-radius:16px;padding:16px;text-align:center}.big{font-size:clamp(37px,11vw,58px);font-weight:850;letter-spacing:.03em;line-height:1.1;color:#fff}.sequence{font-size:clamp(25px,7.2vw,48px);white-space:nowrap;letter-spacing:0}.dots{font-size:clamp(27px,8vw,42px);letter-spacing:.13em;line-height:1.5;color:#80dfba}
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{min-height:54px;border:1px solid #405873;background:#21334a;color:#f2f6fb;border-radius:13px;padding:10px;font-weight:750;font-size:16px}.option:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid #f6d27a;outline-offset:2px}.option.selected{border-color:#79dfb8;background:#244c48}.option:disabled{opacity:.8}
 .actions{display:flex;gap:9px}.primary,.secondary{border:0;border-radius:13px;padding:14px 16px;font-weight:800;min-height:50px}.primary{background:#79dfb8;color:#10251f;flex:1}.secondary{background:#2b4059;color:#edf3fb}.primary:disabled{opacity:.45}
-.feedback{min-height:38px;font-size:13px;line-height:1.4;color:#b7c7d9}.feedback.good{color:#83e6bd}.feedback.retry{color:#ffd18b}.note{border-radius:13px;background:#111e2e;padding:12px 14px;color:#d5e3f1;font-size:13px;line-height:1.45}
+.feedback{display:flex;align-items:center;min-height:46px;padding:10px 13px;border:1px solid #405873;border-radius:12px;background:#17263a;font-size:14px;font-weight:750;line-height:1.4;color:#e6eef8}.feedback.good{color:#9af0c9;background:#17382f;border-color:#397b61}.feedback.retry{color:#ffd18b;background:#3b2d1b;border-color:#80603a}.note{border-radius:13px;background:#111e2e;padding:12px 14px;color:#d5e3f1;font-size:13px;line-height:1.45}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:32px}.footer span{font-size:10px;color:#8197b0}.pip{display:inline-block;border:1px solid #3c5875;border-radius:99px;padding:5px 9px;color:#b9cde1;font-size:10px}
 @keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-height:650px){.app{gap:7px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}.screen{gap:8px}.panel{padding:12px;gap:8px}.option{min-height:45px;padding:8px}.primary,.secondary{min-height:44px;padding:10px 13px}.visual{padding:10px}}
@@ -111,14 +111,16 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
  $("restart").onclick=()=>{state={step:0,answers:{},done:false};resetQuestionUI();show(1);setStatus("New attempt started. Export a backup to keep progress.");};
  $("review").onclick=()=>{state={step:0,answers:{},done:false};resetQuestionUI();show(1);setStatus("Review mode: answers have been cleared so you can try again.");};
  document.querySelectorAll(".options[data-answer]").forEach(group=>{
-  let selected=null;const screen=group.closest(".screen"),feedback=screen.querySelector(".feedback"),check=screen.querySelector(".check"),next=screen.querySelector(".next");
+  const screen=group.closest(".screen"),feedback=screen.querySelector(".feedback"),check=screen.querySelector(".check"),next=screen.querySelector(".next");
   group.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
    if(check.disabled)return;
    group.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
-   btn.classList.add("selected");selected=btn.textContent.trim();
+   btn.classList.add("selected");
   }));
   check.addEventListener("click",()=>{
-   if(!selected){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}
+   const selectedButton=group.querySelector(".option.selected");
+   if(!selectedButton){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}
+   const selected=selectedButton.textContent.trim();
    const ok=selected===group.dataset.answer;state.answers[screen.id]={correct:ok,selected};
    feedback.textContent=(ok?"That's right. ":"Not quite. ")+explanations[screen.id];
    feedback.className="feedback "+(ok?"good":"retry");
