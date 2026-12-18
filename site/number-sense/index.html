@@ -7,12 +7,12 @@
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#101827;color:#edf3fb}
 *{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{background:radial-gradient(ellipse at 80% -10%,#254567 0,transparent 48%),#101827}
 button{font:inherit;cursor:pointer}.app{height:100dvh;min-height:100svh;max-width:620px;margin:auto;padding:max(12px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:34px}.brand{font-size:13px;font-weight:850;letter-spacing:.17em;color:#b8cce3}.small{font-size:11px;color:#9fb2c9}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:34px;gap:6px}.topActions{display:flex;align-items:center;gap:5px}.mini{border:1px solid #405873;background:#21334a;color:#dce8f5;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:700}.brand{font-size:13px;font-weight:850;letter-spacing:.17em;color:#b8cce3}.small{font-size:11px;color:#9fb2c9}
 .progress{height:5px;background:#2c3d53;border-radius:9px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:#73dfb7;transition:width .25s}
 main{min-height:0;display:flex;align-items:stretch}.screen{width:100%;min-height:0;display:none;flex-direction:column;justify-content:center;gap:clamp(10px,2.2vh,18px);animation:appear .18s ease-out}.screen.active{display:flex}
 .kicker{font-size:10px;font-weight:850;letter-spacing:.15em;color:#8eabc9;text-transform:uppercase}h1{font-size:clamp(27px,7vw,39px);line-height:1.05;letter-spacing:-.04em;margin:0}h2{font-size:clamp(21px,5.5vw,29px);line-height:1.12;margin:0;letter-spacing:-.025em}
 p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel{background:#1a293d;border:1px solid #30465f;border-radius:20px;padding:clamp(14px,4vw,22px);display:flex;flex-direction:column;gap:12px}
-.visual{background:#111e2e;border:1px solid #2e455f;border-radius:16px;padding:16px;text-align:center}.big{font-size:clamp(37px,11vw,58px);font-weight:850;letter-spacing:.03em;line-height:1.1;color:#fff}.dots{font-size:clamp(27px,8vw,42px);letter-spacing:.13em;line-height:1.5;color:#80dfba}
+.visual{background:#111e2e;border:1px solid #2e455f;border-radius:16px;padding:16px;text-align:center}.big{font-size:clamp(37px,11vw,58px);font-weight:850;letter-spacing:.03em;line-height:1.1;color:#fff}.sequence{font-size:clamp(25px,7.2vw,48px);white-space:nowrap;letter-spacing:0}.dots{font-size:clamp(27px,8vw,42px);letter-spacing:.13em;line-height:1.5;color:#80dfba}
 .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{min-height:54px;border:1px solid #405873;background:#21334a;color:#f2f6fb;border-radius:13px;padding:10px;font-weight:750;font-size:16px}.option:focus-visible,.primary:focus-visible,.secondary:focus-visible{outline:3px solid #f6d27a;outline-offset:2px}.option.selected{border-color:#79dfb8;background:#244c48}.option:disabled{opacity:.8}
 .actions{display:flex;gap:9px}.primary,.secondary{border:0;border-radius:13px;padding:14px 16px;font-weight:800;min-height:50px}.primary{background:#79dfb8;color:#10251f;flex:1}.secondary{background:#2b4059;color:#edf3fb}.primary:disabled{opacity:.45}
 .feedback{min-height:38px;font-size:13px;line-height:1.4;color:#b7c7d9}.feedback.good{color:#83e6bd}.feedback.retry{color:#ffd18b}.note{border-radius:13px;background:#111e2e;padding:12px 14px;color:#d5e3f1;font-size:13px;line-height:1.45}
@@ -21,26 +21,113 @@ p{margin:0;color:#b7c7d9;font-size:clamp(13px,3.5vw,15px);line-height:1.5}.panel
 @media(max-height:650px){.app{gap:7px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(7px,env(safe-area-inset-bottom))}.screen{gap:8px}.panel{padding:12px;gap:8px}.option{min-height:45px;padding:8px}.primary,.secondary{min-height:44px;padding:10px 13px}.visual{padding:10px}}
 @media(max-width:350px){.app{padding-left:11px;padding-right:11px}.options{gap:7px}.option{font-size:14px}}
 </style></head><body>
-<div class="app"><header class="top"><span class="brand">LYRN</span><span class="pip">NUMBER SENSE · 001</span></header><div class="progress"><i id="progressBar"></i></div><main>
-<section class="screen active" id="welcome"><div class="kicker">MATHEMATICS · START HERE</div><h1>Numbers are all around us.</h1><p>Explore how we read, compare and use numbers. Five short steps. You can pause and continue later.</p><div class="panel"><div class="visual"><div class="dots">● ● ● ● ●</div><div class="big">5</div></div><h2>Number Sense</h2><p>Learn to recognise quantities, understand place value, compare numbers and spot patterns.</p><div class="note" id="resumeNote">Your progress is saved on this device.</div></div><div class="actions"><button class="primary" id="begin">Start learning</button><button class="secondary" id="reset" aria-label="Reset saved progress">↺</button></div></section>
-<section class="screen" id="step1"><div class="kicker">STEP 1 OF 5 · QUANTITY</div><h2>A number tells us how many.</h2><div class="panel"><div class="visual"><div class="dots">● ● ● ● ● ●</div><div class="big">6</div></div><p>Each dot represents one object. Count them one by one. The last number you say tells you the total.</p></div><p>How many dots are there?</p><div class="options" data-answer="6"><button class="option">5</button><button class="option">6</button><button class="option">7</button><button class="option">8</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
+<div class="app"><header class="top"><span class="brand">LYRN</span><div class="topActions"><button class="mini" id="backup" type="button">Save backup</button><button class="mini" id="restore" type="button">Restore</button><input id="backupFile" type="file" accept="application/json,.json" hidden><span class="pip">NUMBER SENSE · 001</span></div></header><div class="progress"><i id="progressBar"></i></div><main>
+<section class="screen active" id="welcome"><div class="kicker">MATHEMATICS · START HERE</div><h1>Numbers are all around us.</h1><p>Explore how we read, compare and use numbers. Five short steps. Your answers stay only in this open session unless you choose Save backup.</p><div class="panel"><div class="visual"><div class="dots">● ● ● ● ●</div><div class="big">5</div></div><h2>Number Sense</h2><p>Learn to recognise quantities, understand place value, compare numbers and spot patterns.</p><div class="note" id="resumeNote">Progress is temporary. Use Save backup before closing or refreshing this page. Restore lets you load a backup on this or another device.</div></div><div class="actions"><button class="primary" id="begin">Start learning</button><button class="secondary" id="reset" aria-label="Reset saved progress">↺</button></div></section>
+<section class="screen" id="step1"><div class="kicker">STEP 1 OF 5 · QUANTITY</div><h2>A number tells us how many.</h2><div class="panel"><div class="visual"><div class="dots" aria-label="Six dots">● ● ● ● ● ●</div></div><p>Each dot represents one object. Count them one by one. The last number you say tells you the total.</p></div><p>How many dots are there?</p><div class="options" data-answer="6"><button class="option">5</button><button class="option">6</button><button class="option">7</button><button class="option">8</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
 <section class="screen" id="step2"><div class="kicker">STEP 2 OF 5 · PLACE VALUE</div><h2>A digit's position gives it value.</h2><div class="panel"><div class="visual"><div class="big">352</div><div class="options"><div class="note"><b>3</b><br>Hundreds</div><div class="note"><b>5</b><br>Tens</div><div class="note"><b>2</b><br>Ones</div></div></div><p>352 means 3 hundreds + 5 tens + 2 ones.</p></div><p>What is the value of the digit 5?</p><div class="options" data-answer="50"><button class="option">5</button><button class="option">50</button><button class="option">500</button><button class="option">5000</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
-<section class="screen" id="step3"><div class="kicker">STEP 3 OF 5 · COMPARISON</div><h2>Compare numbers by their value.</h2><div class="panel"><div class="visual"><div class="big">468　›　426</div></div><p>Both have 4 hundreds. Compare the tens: 6 tens is greater than 2 tens. So 468 is greater.</p></div><p>Which number is greater?</p><div class="options" data-answer="709"><button class="option">697</button><button class="option">709</button><button class="option">Both are equal</button><button class="option">Cannot tell</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
-<section class="screen" id="step4"><div class="kicker">STEP 4 OF 5 · NUMBER PATTERNS</div><h2>Look for what changes.</h2><div class="panel"><div class="visual"><div class="big">4 · 8 · 12 · 16 · ?</div></div><p>Each number increases by 4. This is a sequence with a constant step.</p></div><p>What comes next?</p><div class="options" data-answer="20"><button class="option">18</button><button class="option">19</button><button class="option">20</button><button class="option">24</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
+<section class="screen" id="step3"><div class="kicker">STEP 3 OF 5 · COMPARISON</div><h2>Compare numbers by their value.</h2><div class="panel"><div class="visual"><div class="big">468　›　426</div></div><p>Both have 4 hundreds. Compare the tens: 6 tens is greater than 2 tens. So 468 is greater.</p></div><p>Which number is greater: <strong>697 or 709</strong>?</p><div class="options" data-answer="709"><button class="option">697</button><button class="option">709</button><button class="option">Both are equal</button><button class="option">Cannot tell</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
+<section class="screen" id="step4"><div class="kicker">STEP 4 OF 5 · NUMBER PATTERNS</div><h2>Look for what changes.</h2><div class="panel"><div class="visual"><div class="big sequence">4 · 8 · 12 · 16 · ?</div></div><p>Each number increases by 4. This is a sequence with a constant step.</p></div><p>What comes next?</p><div class="options" data-answer="20"><button class="option">18</button><button class="option">19</button><button class="option">20</button><button class="option">24</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Next</button></div></section>
 <section class="screen" id="step5"><div class="kicker">STEP 5 OF 5 · CHECK YOUR UNDERSTANDING</div><h2>Put the ideas together.</h2><div class="panel"><div class="visual"><div class="big">5, 10, 15, 20</div></div><p>These are multiples of 5. Multiples are found by multiplying a number by 1, 2, 3 and so on.</p></div><p>Which number is NOT a multiple of 5?</p><div class="options" data-answer="22"><button class="option">15</button><button class="option">25</button><button class="option">30</button><button class="option">22</button></div><div class="feedback" aria-live="polite"></div><div class="actions"><button class="primary check">Check</button><button class="secondary next" disabled>Finish</button></div></section>
 <section class="screen" id="complete"><div class="kicker">FIRST PATHWAY COMPLETE</div><h1>Good start.</h1><div class="panel"><div class="visual"><div class="big" id="score">0 / 5</div><p>correct answers</p></div><h2 id="resultTitle">Your number sense is taking shape.</h2><p id="resultText">Review any step you found difficult, then continue to the next lesson.</p><div class="note">Next: Odd and even numbers · Ordering · Factors and multiples</div></div><div class="actions"><button class="primary" id="review">Review lesson</button><button class="secondary" id="restart">Start again</button></div></section>
-</main><footer class="footer"><span id="stage">Ready when you are</span><span>Progress saved on this device</span></footer></div>
+</main><footer class="footer"><span id="stage">Ready when you are</span><span id="saveStatus">Not saved — export a backup to keep progress</span></footer></div>
 <script>
-(()=>{const ids=["welcome","step1","step2","step3","step4","step5","complete"],STORE="lyrn_number_sense_001";let state={step:0,answers:{},done:false};const $=id=>document.getElementById(id);
-const read=()=>{try{const v=JSON.parse(localStorage.getItem(STORE));if(v&&typeof v==="object")state={...state,...v};}catch(e){}};
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}};
-function show(n){state.step=n;ids.forEach((id,i)=>$(id).classList.toggle("active",i===n));$("progressBar").style.width=(n===0?0:n===6?100:n/5*100)+"%";$("stage").textContent=n===0?"Ready when you are":n===6?"Pathway complete":"Step "+n+" of 5";save();if(n===0&&Object.keys(state.answers).length)$("resumeNote").textContent="You have saved progress. Continue where you left off.";if(n===6)finish();}
-function finish(){const score=Object.values(state.answers).filter(Boolean).length;$("score").textContent=score+" / 5";$("resultTitle").textContent=score===5?"Excellent foundation.":"A useful first attempt.";$("resultText").textContent=score>=4?"You have a good start with quantities, place value, comparison and patterns.":"Review the explanations and try again. Learning improves when you understand why an answer works.";state.done=true;save();}
-$("begin").onclick=()=>show(state.step>0&&state.step<6?state.step:1);$("reset").onclick=()=>{state={step:0,answers:{},done:false};save();show(0);};$("restart").onclick=()=>{state={step:0,answers:{},done:false};save();show(1);};$("review").onclick=()=>show(1);
-document.querySelectorAll(".options[data-answer]").forEach(group=>{let selected=null;const screen=group.closest(".screen"),feedback=screen.querySelector(".feedback"),check=screen.querySelector(".check"),next=screen.querySelector(".next");group.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{if(!next.disabled)return;group.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");selected=btn.textContent.trim();}));
-check.addEventListener("click",()=>{if(!selected){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}const ok=selected===group.dataset.answer;state.answers[screen.id]=ok;save();feedback.textContent=ok?"That's right. "+explain(screen.id):"Not quite. "+explain(screen.id);feedback.className="feedback "+(ok?"good":"retry");next.disabled=false;check.disabled=true;group.querySelectorAll(".option").forEach(b=>b.disabled=true);});
-next.addEventListener("click",()=>{const i=ids.indexOf(screen.id);show(i===5?6:i+1);});});
-function explain(id){return({step1:"There are six dots, so the total is 6.",step2:"The 5 is in the tens place, so its value is 50.",step3:"709 is greater than 697 because it has 7 hundreds, not 6.",step4:"Add 4 to 16. The next number is 20.",step5:"22 does not end in 0 or 5, so it is not a multiple of 5."})[id]||"";}
-read();if(state.done)show(6);else if(state.step>0&&state.step<6)show(state.step);else show(0);
+(()=> {
+ const ids=["welcome","step1","step2","step3","step4","step5","complete"];
+ const $=id=>document.getElementById(id);
+ let state={step:0,answers:{},done:false};
+ const explanations={
+  step1:"There are six dots. Count each dot once; the total is 6.",
+  step2:"The 5 is in the tens place, so its value is 5 × 10 = 50.",
+  step3:"709 is greater than 697. Compare hundreds first: 7 hundreds is greater than 6 hundreds.",
+  step4:"The sequence increases by 4 each time. 16 + 4 = 20.",
+  step5:"22 is not a multiple of 5. Multiples of 5 end in 0 or 5."
+ };
+ function setStatus(t){$("saveStatus").textContent=t;}
+ function resetQuestionUI(){
+  document.querySelectorAll(".options[data-answer]").forEach(group=>{
+   group.querySelectorAll(".option").forEach(b=>{b.disabled=false;b.classList.remove("selected");});
+   const s=group.closest(".screen");
+   s.querySelector(".feedback").textContent="";
+   s.querySelector(".feedback").className="feedback";
+   s.querySelector(".check").disabled=false;
+   s.querySelector(".next").disabled=true;
+  });
+ }
+ function show(n){
+  state.step=n;
+  ids.forEach((id,i)=>$(id).classList.toggle("active",i===n));
+  $("progressBar").style.width=(n===0?0:n===6?100:n/5*100)+"%";
+  $("stage").textContent=n===0?"Ready when you are":n===6?"Pathway complete":"Step "+n+" of 5";
+  if(n===6)finish();
+ }
+ function finish(){
+  const score=Object.values(state.answers).filter(Boolean).length;
+  $("score").textContent=score+" / 5";
+  $("resultTitle").textContent=score===5?"Excellent foundation.":"A useful first attempt.";
+  $("resultText").textContent=score>=4
+   ?"You have a good start with quantities, place value, comparison and patterns."
+   :"Review the explanations and try again. Focus on understanding why each answer works.";
+  state.done=true;
+ }
+ function exportBackup(){
+  const payload={format:"lyrn-number-sense-backup",version:1,exportedAt:new Date().toISOString(),state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="lyrn-number-sense-progress.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setStatus("Backup downloaded. Keep the JSON file somewhere safe.");
+ }
+ function importBackup(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+   try{
+    const data=JSON.parse(reader.result);
+    if(data.format!=="lyrn-number-sense-backup"||data.version!==1||!data.state||typeof data.state.answers!=="object")throw Error("Invalid backup");
+    const step=Number(data.state.step);
+    if(!Number.isInteger(step)||step<0||step>6)throw Error("Invalid step");
+    const valid={step,answers:{},done:!!data.state.done};
+    for(let i=1;i<=5;i++){const v=data.state.answers["step"+i];if(typeof v==="boolean")valid.answers["step"+i]=v;}
+    state=valid;resetQuestionUI();
+    Object.keys(state.answers).forEach(id=>{
+     const screen=$(id),group=screen.querySelector(".options[data-answer]"),ok=state.answers[id];
+     const expected=group.dataset.answer;
+     const choice=[...group.querySelectorAll(".option")].find(b=>(b.textContent.trim()===expected)===ok);
+     if(choice){choice.classList.add("selected");}
+     group.querySelectorAll(".option").forEach(b=>b.disabled=true);
+     screen.querySelector(".check").disabled=true;
+     screen.querySelector(".next").disabled=false;
+     const fb=screen.querySelector(".feedback");fb.textContent=(ok?"Previously correct. ":"Previously incorrect. ")+explanations[id];fb.className="feedback "+(ok?"good":"retry");
+    });
+    show(step);setStatus("Backup restored. Export again after making changes.");
+   }catch(e){alert("This file is not a valid Lyrn Number Sense backup.");}
+  };
+  reader.readAsText(file);
+ }
+ $("backup").addEventListener("click",exportBackup);
+ $("restore").addEventListener("click",()=>$("backupFile").click());
+ $("backupFile").addEventListener("change",e=>{if(e.target.files[0])importBackup(e.target.files[0]);e.target.value="";});
+ $("begin").onclick=()=>show(state.step>0&&state.step<6?state.step:1);
+ $("reset").onclick=()=>{if(confirm("Clear this session's answers? Export a backup first if you want to keep them.")){state={step:0,answers:{},done:false};resetQuestionUI();show(0);setStatus("Session cleared. Nothing has been saved.");}};
+ $("restart").onclick=()=>{state={step:0,answers:{},done:false};resetQuestionUI();show(1);setStatus("New attempt started. Export a backup to keep progress.");};
+ $("review").onclick=()=>{state={step:0,answers:{},done:false};resetQuestionUI();show(1);setStatus("Review mode: answers have been cleared so you can try again.");};
+ document.querySelectorAll(".options[data-answer]").forEach(group=>{
+  let selected=null;const screen=group.closest(".screen"),feedback=screen.querySelector(".feedback"),check=screen.querySelector(".check"),next=screen.querySelector(".next");
+  group.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{
+   if(check.disabled)return;
+   group.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+   btn.classList.add("selected");selected=btn.textContent.trim();
+  }));
+  check.addEventListener("click",()=>{
+   if(!selected){feedback.textContent="Choose an answer first.";feedback.className="feedback retry";return;}
+   const ok=selected===group.dataset.answer;state.answers[screen.id]=ok;
+   feedback.textContent=(ok?"That's right. ":"Not quite. ")+explanations[screen.id];
+   feedback.className="feedback "+(ok?"good":"retry");
+   next.disabled=false;check.disabled=true;
+   group.querySelectorAll(".option").forEach(b=>b.disabled=true);
+   setStatus("Progress is in this session only. Export a backup to keep it.");
+  });
+  next.addEventListener("click",()=>show(screen.id==="step5"?6:ids.indexOf(screen.id)+1));
+ });
+ show(0);
 })();
 </script></body></html>
